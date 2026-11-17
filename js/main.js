@@ -69,15 +69,145 @@ function updateHeader() {
 window.addEventListener("scroll", updateHeader, { passive: true });
 updateHeader();
 
-const moreButton = document.querySelector(".show-more");
-const moreProcedures = document.getElementById("more-procedures");
-moreButton.addEventListener("click", () => {
-  const expanded = moreButton.getAttribute("aria-expanded") === "true";
-  moreButton.setAttribute("aria-expanded", String(!expanded));
-  moreProcedures.hidden = expanded;
-  moreButton.innerHTML = expanded
-    ? 'Ver outros procedimentos <span aria-hidden="true">+</span>'
-    : 'Mostrar menos <span aria-hidden="true">−</span>';
+const SERVICES = [
+  {
+    id: "facial",
+    name: "Estética Facial",
+    services: [
+      ["fios-pdo", "Fios de PDO — lisos e de tração"],
+      ["toxina-botulinica", "Toxina Botulínica (Botox)"],
+      ["rinomodelacao", "Rinomodelação"],
+      ["preenchimento-labial", "Preenchimento Labial"],
+      ["preenchimento-olheiras", "Preenchimento de Olheiras"],
+      ["preenchimentos-faciais", "Preenchimentos Faciais"],
+      ["bioestimuladores", "Bioestimuladores"],
+      ["pdrn", "PDRN"],
+      ["microagulhamento", "Microagulhamento"],
+      ["dermaplaning", "Dermaplaning"],
+      ["limpeza-pele", "Limpeza de Pele"],
+      ["skinbooster", "Skinbooster"],
+      ["peelings-descamativos", "Peelings Descamativos"]
+    ]
+  },
+  {
+    id: "corporal-intima",
+    name: "Estética Corporal e Íntima",
+    services: [
+      ["preenchimentos-corporais", "Preenchimentos Corporais"],
+      ["peim", "Secagem de Microvasos (PEIM)"],
+      ["harmonizacao-intima-feminina", "Harmonização Íntima Rejuvenescedora Feminina"],
+      ["harmonizacao-intima-masculina", "Harmonização Íntima Rejuvenescedora Masculina"],
+      ["harmonizacao-glutea", "Harmonização Glútea"]
+    ]
+  },
+  {
+    id: "capilar",
+    name: "Terapia Capilar",
+    services: [
+      ["queda-capilar", "Queda Capilar"],
+      ["controle-queda-oleosidade", "Controle da Queda e Oleosidade"],
+      ["nutricao-fios", "Nutrição dos Fios"],
+      ["prevencao-queda", "Prevenção de Queda"]
+    ]
+  },
+  {
+    id: "enzimas-corporais",
+    name: "Enzimas Corporais",
+    services: [
+      ["emagrecimento", "Emagrecimento"],
+      ["gordura-localizada", "Gordura Localizada"],
+      ["bcaa", "BCAA"],
+      ["ganho-massa", "Ganho de Massa"],
+      ["vitaminas-intramuscular", "Reposição de Vitaminas Intramuscular"]
+    ]
+  },
+  {
+    id: "tecnologias",
+    name: "Tecnologias",
+    services: [
+      ["radiofrequencia-fracionada", "Radiofrequência Fracionada"],
+      ["co2-fracionado", "CO₂ Fracionado"],
+      ["ultraformer-mpt", "Ultraformer MPT"],
+      ["ultraformer-hipro", "Ultraformer HIPRO"],
+      ["jato-plasma", "Jato de Plasma"],
+      ["prp-plasma-gel", "PRP — Plasma Gel"]
+    ]
+  }
+];
+
+const FEATURED_SERVICE_IDS = ["toxina-botulinica", "preenchimento-labial", "bioestimuladores", "microagulhamento", "harmonizacao-glutea", "radiofrequencia-fracionada"];
+const procedureGrid = document.getElementById("procedure-grid");
+const servicesModal = document.getElementById("services-modal");
+const openServicesModalButton = document.getElementById("open-services-modal");
+const serviceFilters = document.getElementById("service-filters");
+const serviceCategories = document.getElementById("service-categories");
+const allServices = SERVICES.flatMap((category) => category.services.map(([id, name]) => ({ id, name, category })));
+let activeServiceCategory = "all";
+let lastModalFocusedElement = null;
+
+function renderFeaturedServices() {
+  procedureGrid.innerHTML = FEATURED_SERVICE_IDS.map((id, index) => {
+    const service = allServices.find((item) => item.id === id);
+    return `<article class="procedure reveal is-visible"><span>${String(index + 1).padStart(2, "0")} / ${service.category.name}</span><h3>${service.name}</h3></article>`;
+  }).join("");
+}
+
+function renderServiceFilters() {
+  serviceFilters.innerHTML = [{ id: "all", name: "Todos" }, ...SERVICES].map((category) => `<button class="service-filter${category.id === activeServiceCategory ? " is-active" : ""}" type="button" data-service-category="${category.id}" aria-pressed="${category.id === activeServiceCategory}">${category.name}</button>`).join("");
+}
+
+function renderServiceCategories() {
+  const categories = activeServiceCategory === "all" ? SERVICES : SERVICES.filter((category) => category.id === activeServiceCategory);
+  serviceCategories.innerHTML = categories.map((category) => `<section class="service-category" aria-labelledby="category-${category.id}"><h3 id="category-${category.id}">${category.name}</h3><ul>${category.services.map(([id, name]) => `<li id="service-${id}">${name}</li>`).join("")}</ul></section>`).join("");
+}
+
+function setServiceCategory(categoryId) {
+  activeServiceCategory = categoryId;
+  renderServiceFilters();
+  renderServiceCategories();
+}
+
+function closeServicesModal() {
+  if (servicesModal.hidden) return;
+  servicesModal.classList.remove("is-open");
+  document.body.classList.remove("modal-open");
+  window.setTimeout(() => {
+    servicesModal.hidden = true;
+    lastModalFocusedElement?.focus({ preventScroll: true });
+  }, reducedMotion ? 0 : 180);
+}
+
+function openServicesModal() {
+  lastModalFocusedElement = document.activeElement;
+  servicesModal.hidden = false;
+  document.body.classList.add("modal-open");
+  requestAnimationFrame(() => servicesModal.classList.add("is-open"));
+  servicesModal.querySelector(".services-modal__close").focus();
+}
+
+renderFeaturedServices();
+renderServiceFilters();
+renderServiceCategories();
+openServicesModalButton.addEventListener("click", openServicesModal);
+servicesModal.addEventListener("click", (event) => {
+  if (event.target.closest("[data-close-services-modal]")) closeServicesModal();
+  const filter = event.target.closest("[data-service-category]");
+  if (filter) setServiceCategory(filter.dataset.serviceCategory);
+});
+document.addEventListener("keydown", (event) => {
+  if (servicesModal.hidden) return;
+  if (event.key === "Escape") return closeServicesModal();
+  if (event.key !== "Tab") return;
+  const focusableElements = [...servicesModal.querySelectorAll('button:not([disabled]), [href], [tabindex]:not([tabindex="-1"])')];
+  const firstElement = focusableElements[0];
+  const lastElement = focusableElements.at(-1);
+  if (event.shiftKey && document.activeElement === firstElement) {
+    event.preventDefault();
+    lastElement.focus();
+  } else if (!event.shiftKey && document.activeElement === lastElement) {
+    event.preventDefault();
+    firstElement.focus();
+  }
 });
 
 document.querySelectorAll(".faq-item button").forEach((button) => {

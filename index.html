@@ -91,17 +91,9 @@
     </section>
 
     <section class="procedures section" id="procedimentos" aria-labelledby="procedures-title">
-      <div class="container"><div class="section-heading reveal"><div><p class="eyebrow">PROCEDIMENTOS</p><h2 id="procedures-title">Possibilidades para um cuidado <em>individual.</em></h2></div><p>Estes são alguns dos atendimentos da clínica. A indicação de cada procedimento depende de avaliação profissional.</p></div>
-        <div class="procedure-grid" id="procedure-grid">
-          <article class="procedure reveal"><span>01 / FACIAL</span><h3>Toxina botulínica</h3><p>Um dos recursos considerados nos cuidados com a expressão facial, conforme avaliação.</p><a class="inline-link booking-link" href="https://wa.me/5561991927747">Conversar sobre avaliação</a></article>
-          <article class="procedure reveal"><span>02 / FACIAL</span><h3>Bioestimuladores</h3><p>Parte das possibilidades de cuidado para a pele e seus processos de envelhecimento.</p><a class="inline-link booking-link" href="https://wa.me/5561991927747">Conversar sobre avaliação</a></article>
-          <article class="procedure reveal"><span>03 / FACIAL</span><h3>Limpeza de pele</h3><p>Cuidado facial que parte da observação das necessidades de cada pele.</p><a class="inline-link booking-link" href="https://wa.me/5561991927747">Conversar sobre avaliação</a></article>
-          <article class="procedure reveal"><span>04 / CORPORAL</span><h3>Harmonização glútea</h3><p>Uma das possibilidades em estética corporal, planejada individualmente.</p><a class="inline-link booking-link" href="https://wa.me/5561991927747">Conversar sobre avaliação</a></article>
-          <article class="procedure reveal"><span>05 / CORPORAL</span><h3>Massagens corporais</h3><p>Momentos de cuidado corporal e bem-estar dentro de uma proposta personalizada.</p><a class="inline-link booking-link" href="https://wa.me/5561991927747">Conversar sobre avaliação</a></article>
-          <article class="procedure reveal"><span>06 / ÍNTIMA</span><h3>Harmonização íntima</h3><p>Atendimento feminino e masculino, com discrição e avaliação individual.</p><a class="inline-link booking-link" href="https://wa.me/5561991927747">Conversar sobre avaliação</a></article>
-        </div>
-        <div class="more-procedures" id="more-procedures" hidden><div><h3>Estética facial</h3><p>Hidratação facial · Peelings · Microagulhamento · Skinbooster · Preenchimento labial e facial · Tratamentos para manchas, acne e flacidez · Fios de PDO</p></div><div><h3>Estética corporal</h3><p>Drenagem · Massoterapia · Protocolos para gordura localizada, flacidez e celulite · Protocolos corporais e de emagrecimento</p></div><div><h3>Saúde capilar</h3><p>Avaliação capilar · Cuidados com queda e couro cabeludo · Protocolos capilares · Tecnologias e procedimentos injetáveis, quando indicados</p></div></div>
-        <div class="procedures-bottom"><button class="show-more" type="button" aria-controls="more-procedures" aria-expanded="false">Ver outros procedimentos <span aria-hidden="true">+</span></button><p>Cada protocolo e investimento são definidos após uma avaliação individual.</p></div>
+      <div class="container"><div class="section-heading reveal"><div><p class="eyebrow">PROCEDIMENTOS</p><h2 id="procedures-title">Nossos Tratamentos e <em>Procedimentos.</em></h2></div><p>Conheça algumas das possibilidades de cuidado disponíveis na Face Corpus.</p></div>
+        <div class="procedure-grid" id="procedure-grid" aria-label="Procedimentos em destaque"></div>
+        <div class="procedures-bottom"><button class="show-more" id="open-services-modal" type="button" aria-haspopup="dialog" aria-controls="services-modal">Ver todos os serviços <span aria-hidden="true">+</span></button><p>Cada protocolo e investimento são definidos após uma avaliação individual.</p></div>
       </div>
     </section>
 
@@ -153,6 +145,18 @@
 
     <section class="final-cta" aria-labelledby="final-title"><div class="container final-inner reveal"><p class="eyebrow">FACE CORPUS CLÍNICA INTEGRADA</p><h2 id="final-title">Seu cuidado começa com uma <em>conversa.</em></h2><p>Agende uma avaliação e conheça, junto à nossa equipe, as possibilidades mais adequadas às suas necessidades e objetivos.</p><a class="button button-gold booking-link" href="https://wa.me/5561991927747">Agendar minha avaliação <svg class="icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-calendar"/></svg></a></div></section>
   </main>
+
+  <div class="services-modal" id="services-modal" role="dialog" aria-modal="true" aria-labelledby="services-modal-title" aria-describedby="services-modal-description" hidden>
+    <div class="services-modal__backdrop" data-close-services-modal></div>
+    <div class="services-modal__content" role="document" tabindex="-1">
+      <button class="services-modal__close" type="button" aria-label="Fechar lista de serviços" data-close-services-modal><span aria-hidden="true">×</span></button>
+      <p class="eyebrow">FACE CORPUS</p>
+      <h2 id="services-modal-title">Todos os nossos <em>serviços.</em></h2>
+      <p class="services-modal__intro" id="services-modal-description">Navegue pelas categorias para conhecer os procedimentos disponíveis.</p>
+      <div class="service-filters" id="service-filters" aria-label="Filtrar serviços por categoria"></div>
+      <div class="service-categories" id="service-categories"></div>
+    </div>
+  </div>
 
   <footer class="footer"><div class="container"><div class="footer-main"><div class="footer-brand"><a class="brand" href="#topo" aria-label="Voltar ao início"><img src="assets/images/logo.png" alt="" width="64" height="64"><span>FACE CORPUS<small>CLÍNICA INTEGRADA</small></span></a><p>Autocuidado rejuvenesce o corpo e a mente.</p></div><div><h2>Navegue</h2><a href="#especialidades">Especialidades</a><a href="#procedimentos">Procedimentos</a><a href="#sobre">Sobre nós</a><a href="#duvidas">Dúvidas</a></div><div><h2>Contato</h2><a class="booking-link" href="https://wa.me/5561991927747">WhatsApp · (61) 99192-7747</a><a href="https://www.instagram.com/facecorpus.clinicaintegrada/" target="_blank" rel="noopener noreferrer">@facecorpus.clinicaintegrada</a><a href="#localizacao">Planaltina, DF</a><span>09h às 18h · com horário marcado</span></div></div><div class="footer-bottom"><p>© <span id="year">2026</span> Face Corpus Clínica Integrada. Todos os direitos reservados.</p><p>Responsável técnica: Dominique Alana Saraiva · Biomédica</p></div><p class="footer-note">As informações deste site têm caráter informativo. A indicação de procedimentos e protocolos depende de avaliação individual realizada por profissional habilitado.</p></div></footer>
 
