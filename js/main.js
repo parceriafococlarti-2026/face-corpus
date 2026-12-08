@@ -122,6 +122,15 @@ const SERVICES = [
     ]
   },
   {
+    id: "injetaveis",
+    name: "Injetáveis",
+    services: [
+      ["prp-plasma-gel", "PRP (Plasma Gel)"],
+      ["ozonioterapia-estetica", "Ozonioterapia Estética"],
+      ["ozonioterapia-integrativa", "Ozonioterapia Integrativa"]
+    ]
+  },
+  {
     id: "tecnologias",
     name: "Tecnologias",
     services: [
@@ -129,8 +138,7 @@ const SERVICES = [
       ["co2-fracionado", "CO₂ Fracionado"],
       ["ultraformer-mpt", "Ultraformer MPT"],
       ["ultraformer-hipro", "Ultraformer HIPRO"],
-      ["jato-plasma", "Jato de Plasma"],
-      ["prp-plasma-gel", "PRP — Plasma Gel"]
+      ["jato-plasma", "Jato de Plasma"]
     ]
   }
 ];
